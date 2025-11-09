@@ -42,7 +42,7 @@ def convert_checkpoint(input_file, output_file, arguments):
         params = None
 
     print("Converting checkpoint file", input_file, "to", output_file)
-    checkpoint = torch.load(input_file, map_location='cpu')
+    checkpoint = torch.load(input_file, map_location='cpu', weights_only=False)
 
     if 'state_dict' not in checkpoint:
         eprint("No `state_dict` in checkpoint file.")
